@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Новый тест-кейс</h2>
+<form method="post" class="bg-white p-4 rounded shadow-sm">
+  <div class="mb-3"><label>Модуль</label><input name="module" class="form-control" placeholder="Поиск, Корзина..."></div>
+  <div class="mb-3"><label>Название</label><input name="title" class="form-control" required></div>
+  <div class="mb-3"><label>Шаги</label><textarea name="steps" class="form-control" rows="4"></textarea></div>
+  <div class="mb-3"><label>Ожидаемый результат</label><textarea name="expected" class="form-control" rows="3"></textarea></div>
+  <div class="mb-3"><label>Приоритет</label>
+    <select name="priority" class="form-select"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select>
+  </div>
+  <button class="btn btn-success">Сохранить</button>
+  <a class="btn btn-secondary" href="/cases">Отмена</a>
+</form>
+{% endblock %}

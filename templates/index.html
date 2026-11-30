@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Дашборд</h2>
+<div class="row mb-4">
+  <div class="col-md-4"><div class="card bg-primary text-white p-3"><h5>Тест-кейсы</h5><h2>{{ total_cases }}</h2></div></div>
+  <div class="col-md-4"><div class="card bg-success text-white p-3"><h5>Наборы</h5><h2>{{ total_suites }}</h2></div></div>
+  <div class="col-md-4"><div class="card bg-info text-white p-3"><h5>Запуски</h5><h2>{{ total_runs }}</h2></div></div>
+</div>
+<h4>Последние запуски</h4>
+<table class="table table-striped bg-white">
+  <tr><th>#</th><th>Название</th><th>Статус</th><th>Дата</th></tr>
+  {% for r in last_runs %}
+  <tr><td><a href="/runs/{{ r.id }}">{{ r.id }}</a></td><td>{{ r.name }}</td><td>{{ r.status }}</td><td>{{ r.started_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

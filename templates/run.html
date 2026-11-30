@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ run.name }} ({{ run.status }})</h2>
+<table class="table bg-white">
+  <tr><th>Кейс</th><th>Статус</th><th>Комментарий</th><th>Действие</th></tr>
+  {% for r in run.results %}
+  <tr>
+    <td>{{ r.case.title }}</td>
+    <td><span class="badge bg-{{ 'success' if r.status == 'passed' else 'danger' if r.status == 'failed' else 'secondary' }}">{{ r.status }}</span></td>
+    <td>{{ r.comment or '' }}</td>
+    <td>
+      <form method="post" action="/runs/{{ run.id }}/result/{{ r.case.id }}" class="d-flex gap-2">
+        <select name="status" class="form-select form-select-sm">
+          <option value="passed">passed</option><option value="failed">failed</option><option value="blocked">blocked</option><option value="not_run">not_run</option>
+        </select>
+        <input name="comment" class="form-control form-control-sm" placeholder="Комментарий">
+        <button class="btn btn-sm btn-primary">Сохранить</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% if run.status != 'finished' %}
+<form method="post" action="/runs/{{ run.id }}/finish"><button class="btn btn-success">Завершить запуск</button></form>
+{% endif %}
+{% endblock %}

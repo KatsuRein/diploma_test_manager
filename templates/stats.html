@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Статистика</h2>
+<div class="row mb-4">
+  <div class="col-md-6"><div class="card bg-success text-white p-3"><h5>Pass Rate</h5><h2>{{ pass_rate }}%</h2></div></div>
+  <div class="col-md-6"><div class="card bg-light p-3"><h5>Всего результатов</h5><h2>{{ total }}</h2></div></div>
+</div>
+<h4>Детализация</h4>
+<ul class="list-group mb-4">
+  {% for k, v in overall.items() %}
+    <li class="list-group-item d-flex justify-content-between"><span>{{ k }}</span><b>{{ v }}</b></li>
+  {% endfor %}
+</ul>
+<h4>Последние 10 запусков</h4>
+<table class="table bg-white">
+  <tr><th>ID</th><th>Название</th><th>Passed</th><th>Failed</th><th>Pass Rate</th></tr>
+  {% for d in runs_data %}
+  <tr><td>{{ d.run.id }}</td><td>{{ d.run.name }}</td><td class="text-success">{{ d.counters.passed }}</td><td class="text-danger">{{ d.counters.failed }}</td><td>{{ d.pass_rate }}%</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

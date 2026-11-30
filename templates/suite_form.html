@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Новый набор</h2>
+<form method="post" class="bg-white p-4 rounded shadow-sm">
+  <div class="mb-3"><label>Название набора</label><input name="name" class="form-control" required></div>
+  <div class="mb-3"><label>Выберите кейсы</label>
+    {% for c in all_cases %}
+      <div class="form-check"><input class="form-check-input" type="checkbox" name="case_ids" value="{{ c.id }}"><label class="form-check-label">{{ c.title }}</label></div>
+    {% endfor %}
+  </div>
+  <button class="btn btn-success">Сохранить</button>
+  <a class="btn btn-secondary" href="/suites">Отмена</a>
+</form>
+{% endblock %}

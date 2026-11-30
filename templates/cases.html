@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Тест-кейсы <a class="btn btn-primary btn-sm" href="/cases/new">+ Новый</a></h2>
+<table class="table table-hover bg-white">
+  <tr><th>ID</th><th>Модуль</th><th>Название</th><th>Приоритет</th><th></th></tr>
+  {% for c in cases %}
+  <tr>
+    <td>{{ c.id }}</td><td>{{ c.module }}</td><td>{{ c.title }}</td>
+    <td><span class="badge bg-warning text-dark">{{ c.priority }}</span></td>
+    <td><form method="post" action="/cases/{{ c.id }}/delete" onsubmit="return confirm('Удалить?')"><button class="btn btn-sm btn-danger">Удалить</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
